@@ -1,0 +1,31 @@
+"""venom-todo: an example API in Rattle, with venom, fang and coil."""
+
+module(name = "venom_todo")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    # A checkout of https://github.com/anthropics/rattle, with its compiler built.
+    path = "../rattle-src/rattle",
+)
+
+bazel_dep(name = "coil")
+git_override(
+    module_name = "coil",
+    remote = "https://github.com/chalfel/coil.git",
+    commit = "d6e2c7eee4b220db8e50269f1ed84c00eb11e001",
+)
+
+bazel_dep(name = "fang")
+git_override(
+    module_name = "fang",
+    remote = "https://github.com/chalfel/fang.git",
+    commit = "1f4ac2955b4c29c7efc6c3dfce666707d6f5b2ee",
+)
+
+bazel_dep(name = "venom")
+git_override(
+    module_name = "venom",
+    remote = "https://github.com/chalfel/venom.git",
+    commit = "0f9e60a11c65d76fea53a4ddd1c20866c276df63",
+)

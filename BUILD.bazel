@@ -1,0 +1,12 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "todo",
+    o3 = True,
+    deps = [
+        "@coil",
+        "@fang",
+        "@rattle//library/std",
+        "@venom",
+    ],
+)

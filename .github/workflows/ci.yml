@@ -1,0 +1,30 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  shim:
+    # Rattle's compiler takes hours to bootstrap, so CI checks the logic with rustc.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: todo
+          POSTGRES_PASSWORD: todo
+          POSTGRES_DB: todo
+        ports:
+          - 55433:5432
+        options: >-
+          --health-cmd "pg_isready -U todo" --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for name in coil fang venom; do
+            git clone --depth 1 https://github.com/chalfel/$name ../$name
+          done
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: TODO_SERVER=external ./shim/test.sh

@@ -1,0 +1,10 @@
+# A database for the app's defaults: `docker compose up -d`.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: todo
+      POSTGRES_DB: todo
+    ports:
+      - "127.0.0.1:5432:5432"
