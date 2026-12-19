@@ -85,7 +85,8 @@ it, and little else.
 
 `tests/api.py` uses the API over real sockets: every route, titles with quotes, escapes and emoji,
 malformed bodies, more clients than database connections, and stopping. The rustc build needs
-checkouts of coil, fang and venom beside this one, and is what CI runs.
+checkouts of coil, fang and venom beside this one. CI runs both: the rustc build, and Rattle's build with every proof checked, in the
+[rattlec](https://github.com/chalfel/rattlec) image.
 
 ## License
 
