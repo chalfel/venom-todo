@@ -4,8 +4,8 @@
 pub enum Value {
     Null,
     Bool(bool),
-    /// A number, as it was written.
-    Number(Vec<u8>),
+    /// A number. This API takes none, so its digits aren't kept.
+    Number,
     Text(Vec<u8>),
 }
 
@@ -160,7 +160,7 @@ impl Parser<'_> {
             // An array or an object, which this API has no use for, or nothing at all.
             return None;
         }
-        Some(Value::Number(self.input[start..self.at].to_vec()))
+        Some(Value::Number)
     }
 }
 
