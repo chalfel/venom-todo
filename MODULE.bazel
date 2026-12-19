@@ -13,19 +13,19 @@ bazel_dep(name = "coil")
 git_override(
     module_name = "coil",
     remote = "https://github.com/chalfel/coil.git",
-    commit = "d6e2c7eee4b220db8e50269f1ed84c00eb11e001",
+    commit = "33db4e8d671a88fcb4fce8e300e82ef8ae81c2f4",
 )
 
 bazel_dep(name = "fang")
 git_override(
     module_name = "fang",
     remote = "https://github.com/chalfel/fang.git",
-    commit = "1f4ac2955b4c29c7efc6c3dfce666707d6f5b2ee",
+    commit = "60a48d8005ea771f9ae37029fe395157aa4e7f23",
 )
 
 bazel_dep(name = "venom")
 git_override(
     module_name = "venom",
     remote = "https://github.com/chalfel/venom.git",
-    commit = "0f9e60a11c65d76fea53a4ddd1c20866c276df63",
+    commit = "9cd024382daed645c6c7412c417cd770d238bd2a",
 )
