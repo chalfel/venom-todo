@@ -4,7 +4,7 @@
     python3 tests/api.py PATH_TO_TODO
 
 They expect PostgreSQL on 127.0.0.1:55433, with user, password and database
-`todo`, which shim/test.sh starts.
+`todo`, which shim/test.sh starts. DATABASE_HOST and DATABASE_PORT name another place.
 """
 import http.client
 import json
@@ -18,7 +18,8 @@ import unittest
 
 PORT = 8089
 BINARY = None
-ENVIRONMENT = dict(os.environ, PORT=str(PORT), DATABASE_PORT="55433", THREADS="4", POOL_SIZE="2")
+ENVIRONMENT = dict(os.environ, PORT=str(PORT), THREADS="4", POOL_SIZE="2")
+ENVIRONMENT.setdefault("DATABASE_PORT", "55433")
 
 
 def call(method, path, body=None, raw=None):
